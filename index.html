@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Theme Switcher Web Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(135deg, #f95258, #fad0c4);
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            margin: 80px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: 0.4s ease;
+        }
+
+        h1 {
+            color: #d81b60;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #444;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 17px;
+            background: linear-gradient(135deg, #ff4081, #e040fb);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255,64,129,0.4);
+        }
+
+        button:hover {
+            box-shadow: 0 8px 22px rgba(224,64,251,0.5);
+            transform: scale(1.05);
+        }
+
+        .theme-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            transition: 0.4s ease;
+        }
+
+        /* Dark Theme */
+        .dark-theme {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+        }
+
+        .dark-box {
+            background: #1b2333 !important;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.08) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="box">
+        <div class="theme-icon" id="icon">🌞</div>
+        <h1>Theme Switcher</h1>
+        <p>Click the button to switch between vibrant light and deep dark mode!</p>
+
+        <button onclick="changeTheme()">Change Theme</button>
+    </div>
+
+    <script>
+        let dark = false;
+
+        function changeTheme() {
+            const body = document.body;
+            const box = document.getElementById("box");
+            const icon = document.getElementById("icon");
+
+            if (!dark) {
+                // Dark Mode
+                body.classList.add("dark-theme");
+                box.classList.add("dark-box");
+                icon.textContent = "🌙";
+                icon.style.transform = "rotate(360deg)";
+                dark = true;
+            } else {
+                // Light Mode
+                body.classList.remove("dark-theme");
+                box.classList.remove("dark-box");
+                icon.textContent = "🌞";
+                icon.style.transform = "rotate(-360deg)";
+                dark = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
